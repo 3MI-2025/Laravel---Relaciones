@@ -9,7 +9,7 @@ class BebidaController extends Controller
 {
 
     public function Index(){
-        $bebidas = Bebida::all();
+        $bebidas = Bebida::with("Oferta")->get();
         return $bebidas;
     }
 
@@ -20,6 +20,7 @@ class BebidaController extends Controller
         $bebida->stock = $request->post("stock");
         $bebida->tipo = $request->post("tipo");
         $bebida->marca = $request->post("marca");
+        $bebida->oferta_id = $request->post("oferta_id");
         $bebida->save();
         return $bebida;
     }
